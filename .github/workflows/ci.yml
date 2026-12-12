@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure and build with CMake
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
+      - name: Run unit tests
+        run: ctest --test-dir build --output-on-failure
+      - name: Run scheduler policy benchmark
+        run: ./build/fluxsched bench --feeders 4 --bg 24 --cpus 8 --duration-ms 400

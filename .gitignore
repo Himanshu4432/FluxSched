@@ -1,0 +1,7 @@
+build/
+fluxsched
+fluxsched.exe
+test_fluxsched
+test_fluxsched.exe
+*.o
+*.skel.h
